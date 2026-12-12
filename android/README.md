@@ -7,16 +7,15 @@ renderer, audio, storage, image-codec, and platform backends.
 
 ## Status and target
 
-Version 0.9.3 is a playable ARM64 release build validated on an Anbernic RG405V.
-It requires:
+This fork adds a launcher and a PlayStation-style touch gamepad to the 0.9.3
+engine. It requires:
 
 - Android 8.0/API 26 or newer;
 - a 64-bit ARM (`arm64-v8a`) device;
-- OpenGL ES 3.2 support;
-- a physical controller for normal play.
+- OpenGL ES 3.2 support.
 
-Other Android devices are not yet validated. There are no touchscreen gameplay
-controls.
+A physical controller is optional: the on-screen pad covers the full PS1 button
+set. See the repository root `README.md` for the user-facing guide.
 
 ## Build
 

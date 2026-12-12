@@ -108,6 +108,16 @@ public final class AndroidInputState {
         return axes[axis.ordinal()];
     }
 
+    /** Feeds an on-screen pad button into the same state the engine polls. */
+    public synchronized void setVirtualButton(final InputButton button, final boolean down) {
+        setHeld(button, down);
+    }
+
+    /** Feeds an on-screen stick or trigger axis into the polled state. */
+    public synchronized void setVirtualAxis(final InputAxis axis, final float value) {
+        axes[axis.ordinal()] = Math.max(-1.0f, Math.min(1.0f, value));
+    }
+
     public synchronized void clearPressed() {
         for (int i = 0; i < pressed.length; i++) {
             pressed[i] = false;

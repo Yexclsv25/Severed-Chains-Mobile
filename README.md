@@ -1,130 +1,118 @@
-# Severed Chains Android
+# Severed Chains Mobile — Touch Edition
 
-This repository is an Android port of
-[Legend-of-Dragoon-Modding/Severed-Chains](https://github.com/Legend-of-Dragoon-Modding/Severed-Chains).
-It retains the upstream engine and history while adding an Android lifecycle,
-OpenGL ES renderer, Android audio and storage backends, physical-controller
-input, and an ARM64 APK build.
+An unofficial Android port of [Severed Chains](https://github.com/Legend-of-Dragoon-Modding/Severed-Chains),
+the Java reimplementation of **The Legend of Dragoon**. This fork adds a polished
+launcher and a PlayStation-style on-screen gamepad, so the game is playable
+without a physical controller.
 
-The `android-port` branch is the product branch for this fork. It has diverged
-substantially at the platform layer and should not be confused with an official
-mobile release from the upstream Severed Chains project.
+The APK contains **no game data**. You import your own four disc images, and the
+app copies them into its private storage. Nothing is uploaded anywhere.
 
-## Current Android status
+## What is included
 
-The game is playable on the Anbernic RG405V test target, including:
+- **Launcher** — disc-by-disc import flow with SCUS ID recognition, storage
+  usage, readiness checks, and touch-pad options.
+- **PS1 touch pad** — D-pad or analog stick, △ ○ × □ with the original colours,
+  L1/L2/R1/R2, Select/Start, true multi-touch, haptics.
+- **Live tuning** — opacity, size, stick deadzone, D-pad/analog mode, and an
+  option to hide the pad automatically when a controller is connected.
+- **Controller support** — physical gamepads still work exactly as before,
+  including the engine's own rebinding screen.
+- **Pause menu** — tap the ≡ button in game for touch-pad options or to return
+  to the launcher.
 
-- disc import and extraction;
-- pre-rendered scenes, 3D models, lighting, mist, battles, and FMV playback;
-- Android audio and physical gamepad input;
-- in-game controller rebinding, save, and load;
-- Android splash, launcher icon, and task-aware quit behaviour.
+## Requirements
 
-The present build targets 64-bit ARM devices, Android 8.0 (API 26) or newer,
-and an OpenGL ES 3.2-capable GPU. The RG405V is the validated device; other
-Android hardware should be treated as untested.
+- Android 8.0 (API 26) or newer
+- ARM64 device (`arm64-v8a`)
+- OpenGL ES 3.2
+- About 4 GB free for the four discs plus extracted data
 
-The repository does not contain disc images. You must provide your own four
-Legend of Dragoon disc images when the app first starts. See
-[the Android build and installation guide](android/README.md) for details.
+## Build the APK (no Android SDK needed on your phone)
 
-## Repository relationship
+The build runs on GitHub Actions:
 
-The upstream project remains the authoritative desktop PC/Mac/Linux/Steam Deck
-implementation. Shared engine changes are kept renderer- and platform-neutral
-where practical, while Android-specific code lives under `android/` and in the
-Android platform/backend classes. Report Android-port defects in this fork,
-not in the upstream issue tracker, unless the same defect is reproducible in an
-official upstream desktop build.
+1. Fork or push this repository to GitHub.
+2. Open **Actions → Build Android APK → Run workflow**.
+3. When the run finishes, download the **severed-chains-touch-debug** artifact
+   and install `app-debug.apk`.
 
-## Upstream Severed Chains information
+The workflow uses JDK 21, Android SDK 35, build-tools 35.0.0 and Gradle 8.9,
+then uploads a debug-signed APK. Debug builds use the package
+`legend.severedchains.android.debug`, so they can be installed alongside the
+upstream release.
 
-The remainder of this document is retained from the upstream project for
-attribution and desktop-development context.
+To build locally, install JDK 21 plus Android SDK 35 and run, from `android/`:
 
-Like what you see? Send me a tip! You can also subscribe to our [YouTube channel](https://www.youtube.com/@legend-of-dragoon). We do devstreams most Wednesdays at 8:00PM Atlantic Time.
+```text
+gradle --no-daemon :app:assembleDebug
+```
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W4HFVW9)
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-# Upstream Severed Chains
+### Signed release builds
 
-A project to reverse engineer Legend of Dragoon into a high-level language with a modding API. This is not an emulator, but assembly code disassembled and rewritten in Java.
+The upstream workflows support signing through repository secrets. If you add
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and
+`ANDROID_KEY_PASSWORD`, you can build `:app:assembleRelease` and keep the
+keystore out of the repository. Never commit or share the keystore.
 
-### Current Progress
+## First start
 
-- Game engine is fully functional with a few minor glitches that don't negatively affect gameplay
-- Modding API is actively in development
-- Game is fully playable with no known crashes
+1. Install the APK and open **Severed Chains Mobile**.
+2. Tap **Import disc images** and select all four Legend of Dragoon discs
+   (`.bin`/`.cue` or `.iso`). They are copied into app storage.
+3. Wait until all four rows show **READY**:
+   - Disc 1 — `SCUS94491`
+   - Disc 2 — `SCUS94584`
+   - Disc 3 — `SCUS94585`
+   - Disc 4 — `SCUS94586`
+4. Tap **Play**.
 
-### Interested in playing?
+The engine unpacks the game data on first launch, which takes a few minutes.
+Saves are kept when you clear imported discs.
 
-Visit our player guide here! https://legendofdragoon.org/projects/severed-chains/
+Useful details:
 
-### Interested in the code?
+- Disc images are matched by their disc ID, not by filename.
+- Importing is a copy; keep your original files if you want them elsewhere.
+- `Clear` removes copied discs and extracted data but **not** saves.
 
-Visit our discord and drop into the [#modding channel](https://discord.com/channels/307164262063669248/318595603636551701)!
+## Controls
 
-A strong knowledge of Java and MIPS assembly is recommended. If you are interested in contributing (or just curious), the following steps should get you up and running:
-1. Install a git client and ensure the installation includes command line integration
-2. Clone this repository to your local computer using git
-3. Copy your ISOs or BINs of the LoD disks into the `isos` directory.
-4. Open your local copy of this repository in your IDE (IntelliJ recommended)
-5. Gradle should automatically attempt to configure the project and download all dependencies. If it doesn't, expand the gradle tab and click refresh. This process should succeed; resolve any errors if it does not. (lack of command line git can cause issues here)
-6. Run the project
+The on-screen pad maps to the standard PS1 layout:
 
-Note: Java 21 is required. It is **strongly** recommended to run with assertions enabled.
+| On-screen | Engine action |
+| --- | --- |
+| D-pad / left stick | Movement and menus |
+| △ ○ × □ | Face buttons |
+| L1 / R1 | Shoulder buttons |
+| L2 / R2 | Triggers |
+| Select / Start | Menu and confirm |
 
-### Controls ###
+Open the launcher's **Touch gamepad** card to change:
 
-Controllers and gamepads are fully supported. Keyboard controls may be changed in the in-game options menu.
+- **On-screen pad** on/off
+- **D-pad / Analog stick**
+- **Opacity** and **Size**
+- **Stick deadzone**
+- **Haptics**
+- **Hide with controller** — the pad disappears while a gamepad is connected
 
-Default keyboard controls:
-- D-pad - arrow keys
-- Shape buttons - WASD
-- Start - enter
-- Select - space
-- L1 - Q
-- L2 - 1
-- L3 - Z
-- R1 - E
-- R2 - 3
-- R3 - C
-- F11 - pause
-- F12 - open debug tools (developer features - can easily cause crashes)
-- DEL - kill sounds (rarely, a sound may get stuck playing)
-- Tab - VRAM viewer
+In game, tap the ≡ pill at the top-right for the same options and to quit.
 
-To set up a controller, simply connect it before or after starting the game,
-and select it from the controller dropdown in the in-game options menu.
+## Status and limitations
 
-**NOTE**: There are known issues with using DS4windows, and possibly other controller emulators. Severed Chains supports 1800+ controllers out of the box so it's very likely you can just plug in your controller, set it up, and play. If you find a controller that isn't in our controller database, please contact us and we'll work with you to get it added. If you do use DS4windows, make sure your controller isn't hidden and close DS4windows.
+The upstream engine is at version 0.9.3 and this port tracks that code. It was
+originally validated on an Anbernic RG405V. Other ARM64 devices with GLES 3.2
+should work but are not individually tested. The engine still renders at its
+native internal resolution and frame pacing; the touch layer only translates
+touches into the existing controller input state.
 
-### Updating
+## Legal
 
-When a new version is available, an "Update Available" button appears on the title screen. Clicking it downloads and applies the update automatically if a platform-specific release is available, otherwise it opens the release page in your browser for manual download.
-
-The automatic updater preserves your saves, mods, ISOs, extracted files, and config. After the update completes, restart the game. A log of each update is written to `update_log.txt` in the game directory.
-### GPU Selection
-
-Severed Chains supports GPU preference settings for systems with multiple graphics cards (laptops with integrated and discrete GPUs).
-
-**Linux/Steam Deck**: GPU preference is applied automatically based on your `launch.conf` setting. No additional setup required.
-
-**Windows**: GPU preference requires one-time configuration. You have two options:
-
-1. **Easy Setup (Recommended)**: After running launch.bat Run `gpu-optional-setup.bat` and follow the prompts. This is optional but makes GPU selection automatic.
-   
-2. **Manual Setup**: Add Severed Chains to Windows Graphics Settings:
-   - Open Windows Settings > Display > Graphics
-   - Click "Add desktop app" or "Browse"
-   - Navigate to your Severed Chains folder and select `jdk25\bin\java.exe`
-   - Click "Options" and choose your preferred GPU (Power saving or High performance)
-
-To configure GPU preference in UNIX systems, edit `launch.conf` in your game folder:
-- `GPU_PREFERENCE=0` - Auto (let the system decide)
-- `GPU_PREFERENCE=1` - Discrete GPU (NVIDIA/AMD dedicated graphics)
-- `GPU_PREFERENCE=2` - Integrated GPU (Intel/AMD integrated graphics)
-
-### Copyright Information
-
-Even though it is not an emulator, Legend of Dragoon Java can not be played without the user providing the LoD disk images. Assets are extracted from the ROMs at runtime. This codebase does not include any official Legend of Dragoon code or assets.
+This is an unofficial fan project. It is not affiliated with Sony Interactive
+Entertainment or the Legend of Dragoon rights holders. No game assets, music,
+movies or disc data are distributed. You must own the game and supply your own
+disc images. The Severed Chains engine is distributed under the ISC licence;
+see `LICENSE` and `CREDITS`.

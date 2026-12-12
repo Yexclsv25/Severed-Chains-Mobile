@@ -216,6 +216,33 @@ public final class SeveredChainsSurfaceView extends GLSurfaceView {
         this.platformManager = platformManager;
     }
 
+    /**
+     * Applies an on-screen pad press. The polled input state covers gameplay;
+     * the dispatched event also lets menus and the rebinding UI see the press.
+     */
+    public void setVirtualButton(final InputButton button, final boolean down) {
+        input.setVirtualButton(button, down);
+        final AndroidPlatformManager platform = platformManager;
+        if (platform != null) {
+            queueEvent(() -> {
+                if (down) {
+                    platform.dispatchButtonPressed(button, false);
+                } else {
+                    platform.dispatchButtonReleased(button);
+                }
+            });
+        }
+    }
+
+    /** Applies an on-screen stick or trigger value to the polled input state. */
+    public void setVirtualAxis(final InputAxis axis, final float value) {
+        input.setVirtualAxis(axis, value);
+        final AndroidPlatformManager platform = platformManager;
+        if (platform != null) {
+            queueEvent(() -> platform.dispatchAxis(axis, value));
+        }
+    }
+
     public void requestImmersiveMode() {
         post(() -> setSystemUiVisibility(
             android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY

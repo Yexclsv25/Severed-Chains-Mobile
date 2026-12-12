@@ -169,7 +169,7 @@ final class Ui {
         toggle.setChecked(checked);
         toggle.setThumbTintList(ColorStateList.valueOf(0xFFF3F6FB));
         toggle.setTrackTintList(ColorStateList.valueOf(checked ? BLUE : 0xFF2A3140));
-        toggle.setOnCheckedChangeListener((button, value) -> button.setTrackTintList(
+        toggle.setOnCheckedChangeListener((button, value) -> toggle.setTrackTintList(
             ColorStateList.valueOf(value ? BLUE : 0xFF2A3140)));
         return toggle;
     }

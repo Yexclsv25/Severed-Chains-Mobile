@@ -67,16 +67,16 @@ public final class GameActivity extends Activity
         root.addView(pad, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        menuButton = Ui.text(this, "\u2261", 22f, 0xCCFFFFFF, Ui.medium(this));
+        menuButton = Ui.text(this, "MENU", 9f, 0xAAFFFFFF, Ui.medium(this));
+        menuButton.setLetterSpacing(0.14f);
         menuButton.setGravity(Gravity.CENTER);
         menuButton.setBackground(Ui.pressable(
-            Ui.ring(0x59FFFFFF, 1, this), Ui.ring(0xCC4B72E8, 1, this)));
+            Ui.solid(0x660B0F17, 16, this), Ui.solid(0xCC4B72E8, 16, this)));
         menuButton.setOnClickListener(view -> showPauseMenu());
         final FrameLayout.LayoutParams menuParams = new FrameLayout.LayoutParams(
-            Ui.dp(this, 38), Ui.dp(this, 38));
-        menuParams.gravity = Gravity.TOP | Gravity.END;
-        menuParams.topMargin = Ui.dp(this, 10);
-        menuParams.rightMargin = Ui.dp(this, 12);
+            Ui.dp(this, 68), Ui.dp(this, 30));
+        menuParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        menuParams.topMargin = Ui.dp(this, 8);
         root.addView(menuButton, menuParams);
 
         setContentView(root);
